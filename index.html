@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cuestionario: Manual Parasitológico</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e9edf5 100%);
+            padding: 30px 20px;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            color: #1a3b5d;
+            margin-bottom: 10px;
+            font-weight: 600;
+            font-size: 2.2em;
+            letter-spacing: -0.5px;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #2c5282;
+            margin-bottom: 35px;
+            font-style: italic;
+            border-bottom: 2px solid #b0c4de;
+            padding-bottom: 15px;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .card {
+            background: white;
+            border-radius: 20px;
+            padding: 25px;
+            box-shadow: 0 15px 35px rgba(0, 20, 30, 0.15);
+            transition: transform 0.2s, box-shadow 0.2s;
+            border: 1px solid rgba(255, 255, 255, 0.5);
+            backdrop-filter: blur(2px);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(0, 40, 60, 0.2);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            border-bottom: 2px solid #e0e7ff;
+            padding-bottom: 12px;
+        }
+
+        .card-header h3 {
+            color: #1e3a8a;
+            font-size: 1.3em;
+            font-weight: 600;
+        }
+
+        .card-header .emoji {
+            font-size: 1.6em;
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+            width: 100%;
+        }
+
+        label {
+            font-weight: 600;
+            color: #2d3748;
+            display: block;
+            margin-bottom: 6px;
+            font-size: 0.9em;
+            letter-spacing: 0.3px;
+        }
+
+        label .required {
+            color: #b22222;
+            font-size: 1.1em;
+            margin-left: 3px;
+        }
+
+        select, input[type="text"], input[type="number"] {
+            width: 100%;
+            padding: 12px 15px;
+            border: 2px solid #d1d9e6;
+            border-radius: 14px;
+            font-size: 0.95em;
+            background-color: #f9fcff;
+            transition: border 0.2s, box-shadow 0.2s;
+            outline: none;
+        }
+
+        select:focus, input:focus {
+            border-color: #4f6f9f;
+            box-shadow: 0 0 0 4px rgba(79, 111, 159, 0.2);
+            background-color: white;
+        }
+
+        .radio-group, .checkbox-group {
+            background-color: #f1f6fa;
+            padding: 15px;
+            border-radius: 18px;
+            border: 1px solid #cbd5e0;
+        }
+
+        .radio-option, .checkbox-option {
+            display: flex;
+            align-items: center;
+            margin-bottom: 8px;
+            padding: 5px 0;
+        }
+
+        .radio-option label, .checkbox-option label {
+            margin: 0 0 0 10px;
+            font-weight: 500;
+            color: #1e293b;
+            cursor: pointer;
+            width: auto;
+            flex: 1;
+        }
+
+        .radio-option input, .checkbox-option input {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #2b4f8e;
+            flex-shrink: 0;
+        }
+
+        .inline-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            gap: 10px;
+        }
+
+        .warning-message {
+            grid-column: 1 / -1;
+            background-color: #fff3cd;
+            border-left: 6px solid #f1c40f;
+            color: #856404;
+            padding: 18px 25px;
+            border-radius: 16px;
+            margin: 20px 0 25px 0;
+            font-weight: 500;
+            font-size: 1.1em;
+            box-shadow: 0 5px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .warning-message span {
+            font-size: 1.8em;
+        }
+
+        .submit-area {
+            display: flex;
+            justify-content: center;
+            margin-top: 30px;
+        }
+
+        button {
+            background: linear-gradient(145deg, #1e3c72, #0f2b4f);
+            color: white;
+            border: none;
+            padding: 18px 50px;
+            font-size: 1.4em;
+            font-weight: 600;
+            border-radius: 60px;
+            cursor: pointer;
+            box-shadow: 0 15px 25px -8px rgba(20, 50, 70, 0.4);
+            transition: all 0.2s;
+            letter-spacing: 1px;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        button:hover {
+            background: linear-gradient(145deg, #234a7c, #12355b);
+            transform: scale(1.02);
+            box-shadow: 0 20px 30px -5px rgba(10, 40, 60, 0.6);
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #4a5568;
+            font-size: 0.9em;
+        }
+
+        hr {
+            border: none;
+            border-top: 2px dashed #a0b8cc;
+            margin: 15px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔬 Manual Parasitológico</h1>
+        <div class="subtitle">Formulario de registro de hallazgos</div>
+
+        <form onsubmit="event.preventDefault(); alert('Cuestionario enviado (simulación). Revisa la consola para ver los datos.'); console.log('Datos del formulario:', Object.fromEntries(new FormData(event.target).entries()));">
+            <!-- Grid de tarjetas para organizar los campos -->
+            <div class="card-grid">
+
+                <!-- Tarjeta 1: Tipo de organismo y muestra -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="emoji">🧬</span>
+                        <h3>Organismo & Muestra</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de organismo <span class="required">*</span></label>
+                        <select name="tipo_organismo" required>
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="Protozoario">Protozoario</option>
+                            <option value="Helminto">Helminto</option>
+                            <option value="Nematodo">Nematodo</option>
+                            <option value="Cestodo">Cestodo</option>
+                            <option value="Trematodo">Trematodo</option>
+                            <option value="Artrópodo">Artrópodo</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de muestra clínica <span class="required">*</span></label>
+                        <select name="tipo_muestra" required>
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="Heces">Heces</option>
+                            <option value="Sangre">Sangre</option>
+                            <option value="Orina">Orina</option>
+                            <option value="Esputo">Esputo</option>
+                            <option value="Biopsia/tejido">Biopsia/tejido</option>
+                            <option value="LCR">LCR</option>
+                            <option value="Raspado cutáneo">Raspado cutáneo</option>
+                            <option value="Muestra perianal">Muestra perianal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 2: Estadio y Localización -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="emoji">🔍</span>
+                        <h3>Estadio & Localización</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Estadio observado <span class="required">*</span></label>
+                        <select name="estadio" required>
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="Huevo">Huevo</option>
+                            <option value="Larva">Larva</option>
+                            <option value="Quiste">Quiste</option>
+                            <option value="Trofozoito">Trofozoito</option>
+                            <option value="Adulto">Adulto</option>
+                            <option value="Ooquiste">Ooquiste</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Localización en el huésped</label>
+                        <select name="localizacion">
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="Intestinal">Intestinal</option>
+                            <option value="Hepático">Hepático</option>
+                            <option value="Pulmonar">Pulmonar</option>
+                            <option value="Sanguíneo">Sanguíneo</option>
+                            <option value="Muscular">Muscular</option>
+                            <option value="Cutáneo">Cutáneo</option>
+                            <option value="Sistema nervioso">Sistema nervioso</option>
+                            <option value="Urogenital">Urogenital</option>
+                            <option value="Se desconoce">Se desconoce</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 3: Tamaño y método diagnóstico -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="emoji">📏</span>
+                        <h3>Tamaño & Diagnóstico</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Tamaño aproximado</label>
+                        <select name="tamaño">
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="< 10 µm">< 10 µm</option>
+                            <option value="de 10 a 50 µm">de 10 a 50 µm</option>
+                            <option value="de 50 a 200 µm">de 50 a 200 µm</option>
+                            <option value="1 mm">1 mm</option>
+                            <option value="visible macroscópicamente">visible macroscópicamente</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Método diagnóstico utilizado</label>
+                        <select name="metodo_diagnostico">
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="Examen coproparasitoscópico directo">Examen coproparasitoscópico directo</option>
+                            <option value="Tinción (Ziehl-Neelsen, tricrómica)">Tinción (Ziehl-Neelsen, tricrómica)</option>
+                            <option value="Gota gruesa">Gota gruesa</option>
+                            <option value="Frotis sanguíneo">Frotis sanguíneo</option>
+                            <option value="ELISA">ELISA</option>
+                            <option value="PCR">PCR</option>
+                            <option value="Otra">Otra</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Tarjeta 4: Transmisión y núcleos -->
+                <div class="card">
+                    <div class="card-header">
+                        <span class="emoji">🔄</span>
+                        <h3>Transmisión & Núcleos</h3>
+                    </div>
+                    <div class="form-group">
+                        <label>Tipo de transmisión</label>
+                        <select name="transmision">
+                            <option value="" disabled selected>-- Selecciona --</option>
+                            <option value="Fecal-oral">Fecal-oral</option>
+                            <option value="Vectorial">Vectorial</option>
+                            <option value="Ingesta de carne cruda">Ingesta de carne cruda</option>
+                            <option value="Penetración cutánea">Penetración cutánea</option>
+                            <option value="Autoinfección">Autoinfección</option>
+                            <option value="Se desconoce">Se desconoce</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Número de núcleos (solo protozoarios)</label>
+                        <select name="nucleos">
+                            <option value="" disabled selected>-- Opcional --</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="4">4</option>
+                            <option value=">4">>4</option>
+                        </select>
+                    </div>
+                </div>
+            </div> <!-- Fin card-grid primera parte -->
+
+            <!-- Tarjeta especial para características morfológicas (múltiple) -->
+            <div class="card" style="margin-bottom: 25px;">
+                <div class="card-header">
+                    <span class="emoji">🧫</span>
+                    <h3>Características morfológicas clave (puedes seleccionar varias)</h3>
+                </div>
+                <div class="checkbox-group">
+                    <div class="inline-grid">
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Tiene opérculo (en huevos)"> <label>Tiene opérculo (en huevos)</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Presenta espinas"> <label>Presenta espinas</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Es de forma ovalada"> <label>Es de forma ovalada</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Es de forma redonda"> <label>Es de forma redonda</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Es segmentado"> <label>Es segmentado</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Con ganchos"> <label>Con ganchos</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Con ventosas"> <label>Con ventosas</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Presenta flagelos"> <label>Presenta flagelos</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Pseudópodos"> <label>Pseudópodos</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="morfo" value="Presenta núcleos múltiples"> <label>Presenta núcleos múltiples</label></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- ⚠️ Mensaje legal importante (justo antes de manifestaciones clínicas) -->
+            <div class="warning-message">
+                <span>⚠️</span> 
+                <strong>Los síntomas clínicos son orientativos y no sustituyen el diagnóstico confirmatorio de laboratorio.</strong>
+            </div>
+
+            <!-- Tarjeta de Manifestaciones clínicas (selección múltiple) -->
+            <div class="card" style="margin-bottom: 20px;">
+                <div class="card-header">
+                    <span class="emoji">🩺</span>
+                    <h3>Manifestaciones clínicas (opcional, selección múltiple)</h3>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 20px;">
+                    <!-- Gastrointestinales -->
+                    <div class="checkbox-group">
+                        <label style="color:#1e3a8a; margin-bottom:10px;">🔹 Gastrointestinales</label>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Diarrea acuosa"> <label>Diarrea acuosa</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Diarrea con moco"> <label>Diarrea con moco</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Diarrea con sangre"> <label>Diarrea con sangre</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Dolor abdominal"> <label>Dolor abdominal</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Tenesmo"> <label>Tenesmo</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Náuseas/vómito"> <label>Náuseas/vómito</label></div>
+                    </div>
+                    <!-- Sistémicos -->
+                    <div class="checkbox-group">
+                        <label style="color:#1e3a8a; margin-bottom:10px;">🔹 Sistémicos</label>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Fiebre"> <label>Fiebre</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Pérdida de peso"> <label>Pérdida de peso</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Anemia"> <label>Anemia</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Eosinofilia"> <label>Eosinofilia</label></div>
+                    </div>
+                    <!-- Cutáneos -->
+                    <div class="checkbox-group">
+                        <label style="color:#1e3a8a; margin-bottom:10px;">🔹 Cutáneos</label>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Lesión ulcerativa"> <label>Lesión ulcerativa</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Prurito anal"> <label>Prurito anal</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Lesión migratoria"> <label>Lesión migratoria</label></div>
+                    </div>
+                    <!-- Neurológicos -->
+                    <div class="checkbox-group">
+                        <label style="color:#1e3a8a; margin-bottom:10px;">🔹 Neurológicos</label>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Convulsiones"> <label>Convulsiones</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Cefalea"> <label>Cefalea</label></div>
+                        <div class="checkbox-option"><input type="checkbox" name="clinico" value="Alteraciones cognitivas"> <label>Alteraciones cognitivas</label></div>
+                    </div>
+                </div>
+                <!-- Opción extra: "Gastrointestinales" genérico (a veces se quiere marcar solo la categoría) -->
+                <div style="margin-top:15px; padding-top:10px; border-top:1px dashed #aaa;">
+                    <div class="checkbox-option"><input type="checkbox" name="clinico" value="Gastrointestinales (generales)"> <label>Gastrointestinales (marcador general)</label></div>
+                </div>
+            </div>
+
+            <!-- Botón de envío -->
+            <div class="submit-area">
+                <button type="submit">📩 Guardar cuestionario</button>
+            </div>
+
+            <footer>
+                * Campos marcados con <span class="required">*</span> son obligatorios.
+            </footer>
+        </form>
+    </div>
+
+    <script>
+        // (Opcional) Podrías agregar validación personalizada aquí si quisieras.
+        // Por ahora el formulario ya tiene required en los campos obligatorios.
+    </script>
+</body>
+</html>
